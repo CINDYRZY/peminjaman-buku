@@ -16,6 +16,14 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
+                
+                @auth
+                    @if(auth()->user()->role == 'admin')
+                    <x-nav-link :href="route('buku.index')" :active="request()->routeIs('buku.*')">
+                         {{ __('Data Buku') }}
+                    </x-nav-link>
+                @endif
+                @endauth
             </div>
 
             <!-- Settings Dropdown -->
